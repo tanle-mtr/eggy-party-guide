@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛋仔派对 · 玩法图鉴</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.3.0/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.3.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.0/chinese-simplified-700.css">
+<style>
+:root{
+  --accent:#f0a526;--accent2:#d8532f;--bg:#fdfaf3;--panel:#fff;--text:#2c261e;--muted:#857a68;--line:#ece4d5;
+  --good:#2f9e5e;--bad:#e0524a;--pipe:#2f8fd6;--radius:16px;--shadow:0 4px 24px rgba(90,66,24,.06);--shadow-hover:0 12px 36px rgba(90,66,24,.12);
+  --num:"Outfit","PingFang SC",sans-serif;--serif:"Noto Serif SC","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+
+.gameswitch{position:sticky;top:0;z-index:30;background:rgba(253,250,243,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.gs-inner{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:thin}
+.gs-tab{position:relative;white-space:nowrap;font-size:13px;font-weight:600;padding:14px 14px;border:none;background:none;color:var(--muted);cursor:pointer;font-family:inherit;transition:color .2s;overflow:hidden}
+.gs-tab:hover{color:var(--accent2)}
+.gs-tab.on{color:var(--accent2)}
+.gs-tab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:slidin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slidin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gs-spacer{flex:1 1 auto;min-width:16px}
+.gs-btn{white-space:nowrap;font-family:inherit;font-size:12px;padding:7px 12px;border:1px solid var(--line);background:#faf7f0;color:var(--muted);border-radius:8px;cursor:pointer;transition:transform .18s,box-shadow .2s,color .2s}
+.gs-btn:hover{color:var(--accent2);box-shadow:var(--shadow);transform:translateY(-2px)}
+.gs-btn:active{transform:scale(.95)}
+
+.hero{padding:40px 4px 28px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:24px;padding:32px 4px 20px}}
+.hero-tag{display:inline-block;font-family:var(--num);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,5.5vw,50px);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--accent2)}
+.hero-summary{margin:14px 0 0;color:var(--muted);font-size:clamp(14px,2vw,17px);max-width:620px;line-height:1.85}
+.hero-hint{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:var(--accent2)}
+.hero-hint .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:180px;gap:0}
+.egg{width:100px;height:116px;border-radius:50% 50% 48% 48%;display:flex;align-items:flex-end;justify-content:center;box-shadow:var(--shadow-hover);position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.egg::after{content:"";position:absolute;bottom:16px;width:30px;height:7px;border-radius:50%;background:rgba(0,0,0,.12)}
+.egg.good{background:linear-gradient(160deg,#8ec9f0,#2f8fd6);transform:rotate(-10deg) translateX(16px);z-index:1}
+.egg.bad{background:linear-gradient(160deg,#f6a29c,#e0524a);transform:rotate(8deg) translateX(-16px) translateY(-12px);z-index:3}
+.egg.mid{background:linear-gradient(160deg,#f5cf84,#d99a24);transform:translateY(14px);z-index:2}
+
+.game{display:none}
+.game.on{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.subnav{display:flex;gap:4px;padding:0 0 16px;overflow-x:auto;scrollbar-width:thin;flex-wrap:nowrap}
+.subnav a{color:var(--muted);font-size:13px;padding:8px 14px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#faf7f0;transition:transform .18s,box-shadow .2s,color .2s}
+.subnav a:hover{color:var(--accent2);transform:translateY(-2px);box-shadow:var(--shadow)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
+.stat .n{font-family:var(--num);font-weight:700;font-size:clamp(28px,4.5vw,42px);line-height:1;color:var(--accent2);letter-spacing:-.03em}
+.stat .l{margin-top:10px;font-size:13px;color:var(--muted)}
+
+.acc-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px;scroll-margin-top:120px;transition:box-shadow .3s,border-color .3s}
+.acc-item.open{box-shadow:var(--shadow-hover);border-color:#e6d6b4}
+.acc-head{display:flex;align-items:center;gap:16px;width:100%;padding:20px 26px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:inherit;color:inherit;min-height:70px;transition:background .25s}
+.acc-head:hover{background:#fffaf0}
+.acc-head:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.acc-item.open .acc-head{border-bottom:1px solid var(--line)}
+.acc-num{font-family:var(--num);font-weight:700;font-size:15px;color:var(--accent);letter-spacing:.05em;flex-shrink:0}
+.acc-text{flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+.acc-title{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.8vw,24px);letter-spacing:-.02em;line-height:1.3}
+.acc-desc{font-size:12px;color:var(--muted)}
+.acc-icon{width:36px;height:36px;border-radius:50%;background:#faf5ea;border:1px solid var(--line);position:relative;flex-shrink:0;transition:background .3s,transform .3s}
+.acc-icon::before,.acc-icon::after{content:"";position:absolute;background:var(--accent2);border-radius:2px}
+.acc-icon::before{width:14px;height:2px;top:17px;left:10px}
+.acc-icon::after{width:2px;height:14px;top:10px;left:17px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.acc-item.open .acc-icon{background:var(--accent)}
+.acc-item.open .acc-icon::before,.acc-item.open .acc-icon::after{background:#fff}
+.acc-item.open .acc-icon::after{transform:rotate(90deg)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-inner{overflow:hidden;min-height:0}
+.acc-content{padding:22px 26px 28px}
+
+.lead{color:var(--muted);margin:0 0 20px;max-width:760px}
+h3{font-size:17px;font-weight:600;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h3:first-child{margin-top:4px}
+h3::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--accent)}
+p{margin:10px 0}
+.card{background:#fdfbf6;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0 8px}
+table{width:100%;border-collapse:collapse;min-width:min(560px,88vw)}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:#faf5ea;color:var(--text);font-weight:600;font-size:13px;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fdfbf6}
+tbody tr:hover{background:#fff7e8}
+td:first-child{font-weight:600;white-space:nowrap}
+.role-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+.role-good{background:var(--good)}.role-bad{background:var(--bad)}.role-neutral{background:var(--neutral)}
+.type-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;line-height:1.6}
+.tg-blue{background:#e8f2fb;color:#1c6fb5;border:1px solid #cfe4f6}
+.tg-red{background:#fdecea;color:#b5382f;border:1px solid #f6d3cf}
+.tg-amber{background:#fdf2dc;color:#a56a12;border:1px solid #f3e0ba}
+.tg-green{background:#e9f6ee;color:#1f7a48;border:1px solid #cfe9d9}
+.tg-purple{background:#f1ecfb;color:#6b46a8;border:1px solid #e0d5f5}
+.role-cell{white-space:nowrap}.role-cell .nm{display:block;font-weight:600}.role-cell .type-tag{margin-top:3px}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.flow-step{background:#fdfbf6;border:1px solid var(--line);border-radius:14px;padding:18px}
+.flow-step .k{font-family:var(--num);font-weight:700;font-size:24px;color:var(--accent)}
+.flow-step h4{margin:6px 0 4px;font-size:15px}
+.flow-step p{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.term-card{background:#fdfbf6;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.term-card h4{margin:0 0 14px;font-size:15px;color:var(--accent2);display:flex;align-items:center;gap:8px}
+.term-card h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;line-height:1.5}
+.pill b{font-weight:600;color:var(--text)}
+.pill i{font-style:normal;color:var(--muted);font-size:12px}
+
+.timeline{position:relative;margin:22px 0 0;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent),rgba(240,165,38,0))}
+.tl-item{position:relative;padding:0 0 22px 8px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-sizing:border-box}
+.tl-item:last-child::before{background:var(--accent2)}
+.tl-date{font-family:var(--num);font-weight:500;font-size:13px;color:var(--accent2)}
+.tl-item h4{margin:2px 0 4px;font-size:16px}
+.tl-item p{margin:0;font-size:13px;color:var(--muted)}
+.tl-item:last-child h4::after{content:"最新";font-family:var(--num);font-size:11px;color:#fff;background:var(--accent2);padding:2px 8px;border-radius:999px;margin-left:10px;vertical-align:middle}
+
+.quote{border-left:4px solid var(--accent);background:linear-gradient(100deg,#fff7e8,#fdfaf3);border-radius:0 12px 12px 0;padding:18px 22px;margin:18px 0;font-family:var(--serif);font-size:16px;line-height:1.85}
+.keypoints{display:grid;gap:12px;margin-top:18px}
+.kp{display:grid;grid-template-columns:30px 1fr;gap:14px;background:#fdfbf6;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kp .idx{font-family:var(--num);font-weight:700;font-size:17px;color:var(--accent)}
+.kp b{display:block;margin-bottom:2px}
+.kp span{color:var(--muted);font-size:14px}
+.src{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 0 0;border-top:1px solid var(--line);margin-top:32px}
+@media(max-width:640px){
+  body{font-size:14px}
+  .stat{padding:18px}
+  .acc-head{padding:16px 18px;gap:12px;min-height:64px}
+  .acc-desc{font-size:11px}
+  .acc-icon{width:34px;height:34px}
+  .acc-icon::before{top:16px;left:9px}.acc-icon::after{top:9px;left:16px}
+  .acc-content{padding:18px 18px 22px}
+  .card,.term-card{padding:16px 14px}
+  .egg{width:82px;height:96px}
+  .flow,.term-grid{grid-template-columns:1fr}
+  .kp{grid-template-columns:24px 1fr;gap:10px;padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+
+
+
+
+.calc-wrap{max-width:1160px;margin:0 auto;padding:0 20px 80px}
+
+.calc-hero{padding:40px 4px 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.calc-hero-tag{display:inline-block;font-family:var(--num);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--accent2);text-transform:uppercase;margin-bottom:10px}
+.calc-hero h1{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}
+.calc-hero h1 em{font-style:normal;color:var(--accent2)}
+.calc-hero p{margin:10px 0 0;color:var(--muted);font-size:14px;max-width:620px}
+
+.calc-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
+@media(max-width:920px){.calc-layout{grid-template-columns:1fr}}
+
+.calc-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-panel-hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.calc-panel-hd h2{font-size:15px;margin:0;font-weight:600}
+.calc-panel-hd .calc-sub{font-size:12px;color:var(--muted)}
+
+.calc-tabs{display:flex;gap:8px;padding:12px 14px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.calc-tab{position:relative;white-space:nowrap;font-size:13px;padding:9px 15px;border:1px solid var(--line);background:#faf7f0;color:var(--muted);border-radius:999px;cursor:pointer;font-family:inherit;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s;overflow:hidden}
+.calc-tab:hover{transform:translateY(-2px);color:var(--accent2);box-shadow:var(--shadow)}
+.calc-tab:active{transform:translateY(0) scale(.94)}
+.calc-tab.calc-on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(240,165,38,.35)}
+.calc-tab::after{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.6),transparent 60%);opacity:0;transform:scale(0);pointer-events:none}
+.calc-tab.calc-ripple::after{opacity:1;transform:scale(2.4);transition:none}
+
+.calc-modebar{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.calc-modebar .calc-lbl{font-size:12px;color:var(--muted)}
+.calc-mode{position:relative;font-size:13px;font-weight:600;padding:8px 16px;border:1px solid var(--line);background:#faf7f0;border-radius:999px;cursor:pointer;font-family:inherit;color:var(--text);transition:transform .18s,box-shadow .2s,border-color .2s,background .2s;overflow:hidden}
+.calc-mode:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.calc-mode:active{transform:scale(.95)}
+.calc-mode.calc-on{background:var(--text);color:#fff;border-color:var(--text)}
+.calc-mode::after{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 60%);opacity:0;transform:scale(0);pointer-events:none}
+.calc-mode.calc-ripple::after{opacity:1;transform:scale(2.4);transition:none}
+
+.calc-mapbox{padding:14px;transition:background .3s}
+#mapSvg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+#mapSvg.calc-free{cursor:crosshair}
+.calc-room{cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.calc-room rect{transition:fill .2s,stroke .2s,stroke-width .2s}
+.calc-room:hover rect.calc-main{fill:#fff3da}
+.calc-room:active{transform:scale(.97)}
+.calc-room text{pointer-events:none}
+.calc-room.calc-a rect.calc-main{fill:#d9f2e2}
+.calc-room.calc-b rect.calc-main{fill:#fbe0de}
+.calc-pipe-line{stroke:var(--pipe);stroke-width:2.5;stroke-dasharray:6 5;opacity:.55}
+.calc-route-line{stroke:var(--accent2);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw .7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.calc-marker{animation:pop .38s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.calc-pulse-ring{animation:ring 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes ring{0%{r:14;opacity:.7}100%{r:32;opacity:0}}
+
+.calc-ctrl{padding:18px 20px}
+.calc-ctrl-label{font-size:12px;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
+.calc-speed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.calc-speed{position:relative;font-size:13px;padding:11px 12px;border:1px solid var(--line);background:#faf7f0;border-radius:10px;cursor:pointer;font-family:inherit;color:var(--text);text-align:left;transition:transform .18s,box-shadow .2s,border-color .2s;overflow:hidden}
+.calc-speed:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.calc-speed:active{transform:scale(.96)}
+.calc-speed.calc-on{border-color:var(--accent);background:#fff8e8;box-shadow:0 0 0 1px var(--accent) inset}
+.calc-speed .calc-k{display:block;font-weight:600;font-size:13px}
+.calc-speed .calc-v{display:block;font-size:11px;color:var(--muted);font-family:var(--num)}
+.calc-speed.calc-on .calc-v{color:var(--accent2)}
+.calc-speed .calc-dot{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;border:2px solid var(--line);transition:background .2s,border-color .2s,transform .2s}
+.calc-speed.calc-on .calc-dot{background:var(--accent);border-color:var(--accent);transform:translateY(-50%) scale(1.25)}
+
+.calc-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.calc-btn{position:relative;font-family:inherit;font-size:13px;font-weight:600;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:#faf7f0;color:var(--text);cursor:pointer;overflow:hidden;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s;flex:1;min-width:120px;text-align:center}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.calc-btn:active{transform:translateY(0) scale(.95)}
+.calc-btn.calc-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(240,165,38,.3)}
+.calc-btn.calc-primary.calc-pulse{animation:bpulse 1.8s ease-in-out infinite}
+@keyframes bpulse{0%,100%{box-shadow:0 6px 18px rgba(240,165,38,.3)}50%{box-shadow:0 6px 26px rgba(240,165,38,.6)}}
+.calc-btn::after{content:"";position:absolute;inset:0;border-radius:10px;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 55%);opacity:0;transform:scale(0);pointer-events:none}
+.calc-btn.calc-ripple::after{opacity:1;transform:scale(2.6);transition:none}
+
+.calc-slider-row{margin-top:18px}
+.calc-slider-row input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.calc-slider-val{font-family:var(--num);font-weight:700;color:var(--accent2)}
+
+.calc-result{margin-top:4px;padding:20px;border-radius:var(--radius);background:linear-gradient(135deg,#fff8e8,#fdfaf3);border:1px solid var(--line);box-shadow:var(--shadow);animation:popIn .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.calc-result .calc-cap{font-size:12px;color:var(--muted)}
+.calc-result .calc-time{font-family:var(--num);font-weight:700;font-size:clamp(40px,9vw,64px);line-height:1;color:var(--accent2);letter-spacing:-.03em;margin:6px 0}
+.calc-result .calc-time small{font-size:18px;color:var(--muted);font-weight:500;margin-left:4px}
+.calc-result .calc-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.calc-result .calc-meta>div{flex:1;min-width:90px}
+.calc-result .calc-meta b{display:block;font-family:var(--num);font-size:16px;color:var(--text);word-break:break-all}
+.calc-badge{display:inline-block;margin-top:10px;margin-right:6px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:#eef5ff;color:var(--pipe)}
+.calc-badge.calc-pipe{background:#e7f3ff;color:#1c6fb5}
+.calc-badge.calc-warn{background:#fff1e0;color:var(--accent2)}
+.calc-badge.calc-free{background:#eaf7ef;color:#1c7a45}
+.calc-empty{padding:26px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.calc-empty .calc-big{font-size:30px;margin-bottom:8px;opacity:.5}
+
+.calc-foot-note{margin-top:20px;font-size:12px;color:var(--muted);line-height:1.8;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.calc-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.calc-legend span{display:inline-flex;align-items:center;gap:6px}
+.calc-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.calc-realcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-mapstage{position:relative;background:#181b21;line-height:0}
+.calc-mapstage svg{display:block;width:100%;height:auto;cursor:crosshair}
+.calc-nomap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#e8edf5;line-height:1.6;background:radial-gradient(circle at 50% 40%,#2a3242,#181b21)}
+.calc-nomap-title{font-size:20px;font-weight:700}
+.calc-nomap-sub{font-size:13px;color:#b8c2d4;max-width:540px}
+.calc-nomap .calc-btn{max-width:260px;flex:none}
+.calc-mapbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+.calc-srcnote{font-size:12px;color:var(--muted)}
+.calc-mapbar-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calc-toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text);cursor:pointer;padding:6px 8px}
+.calc-btn.calc-sm{flex:none;min-width:0;padding:8px 12px;font-size:12px;border-radius:8px}
+.calc-panels{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:start}
+.calc-coord-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-coord-row input{width:100%;box-sizing:border-box;padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:#faf7f0;font-family:var(--num);font-size:13px;color:var(--text)}
+.calc-result-wrap{padding:16px 18px}
+.calc-walktime{margin:8px 0 4px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.calc-walktime b{color:var(--text);font-family:var(--num);font-size:20px}
+.calc-note{padding:12px 18px 16px;font-size:12px;color:var(--muted);line-height:1.75;border-top:1px solid var(--line)}
+.calc-ripple{position:absolute;border-radius:50%;background:rgba(240,165,38,.35);transform:scale(0);animation:calcRipple .6s ease-out forwards;pointer-events:none}
+@keyframes calcRipple{to{transform:scale(1);opacity:0}}
+@keyframes calcDash{from{stroke-dashoffset:var(--dashlen,0)}to{stroke-dashoffset:0}}
+.calc-dash-anim{animation:calcDash .7s ease-out forwards}
+@keyframes calcPing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.calc-ping{transform-origin:center;transform-box:fill-box;animation:calcPing 1.4s ease-out infinite}
+@keyframes calcPopIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.calc-pop{transform-origin:center;transform-box:fill-box;animation:calcPopIn .35s cubic-bezier(.2,1.4,.4,1) both}
+@media(max-width:820px){
+  .calc-panels{grid-template-columns:1fr}
+  .calc-wrap{padding:0 12px 60px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="gameswitch"><div class="gs-inner">
+  <button class="gs-tab on" type="button" data-game="eggy">揪出捣蛋鬼</button>
+  <button class="gs-tab" type="button" data-game="peak">巅峰派对</button>
+  <button class="gs-tab" type="button" data-game="hunt">逃出惊魂夜</button>
+  <button class="gs-tab" type="button" data-game="treasure">惊魂寻宝队</button>
+  <button class="gs-tab" type="button" data-game="arena">超燃竞技场</button>
+  <button class="gs-tab" type="button" data-game="hide">捉迷藏</button>
+  <button class="gs-tab" type="button" data-game="food">美食加工厂</button>
+  <button class="gs-tab" type="button" data-game="calc">脚程计算器</button>
+  <span class="gs-spacer"></span>
+  <button class="gs-btn" id="expandAll" type="button">全部展开</button>
+  <button class="gs-btn" id="collapseAll" type="button">全部收起</button>
+</div></nav>
+
+<header class="hero">
+  <div>
+    <span class="hero-tag" id="heroTag">EGGY PARTY · 社交推理图鉴</span>
+    <h1 id="heroTitle"><span id="heroMain">揪出捣蛋鬼</span> · <em id="heroSub">完全知识图鉴</em></h1>
+    <p class="hero-summary" id="heroSummary">从入门规则到高阶术语，三大阵营、数十种职业、六张地图，看懂这场发生在盲盒工厂里的心机博弈。</p>
+    <span class="hero-hint"><span class="pulse"></span>点击板块标题展开内容，顶部可切换玩法</span>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="egg good"></div><div class="egg mid"></div><div class="egg bad"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 揪出捣蛋鬼 ============ -->
+<div class="game on" data-game="eggy">
+  <nav class="subnav">
+    <a href="#eggy-intro">速览</a><a href="#eggy-rules">玩法</a><a href="#eggy-roles">身份</a><a href="#eggy-slang">术语</a><a href="#eggy-maps">地图</a><a href="#eggy-foot">脚程</a>
+  </nav>
+  <section class="stats" id="eggy-intro">
+    <div class="stat"><div class="n">10</div><div class="l">每局参与蛋仔</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">博弈阵营</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">主题地图</div></div>
+    <div class="stat"><div class="n">50+</div><div class="l">可轮换职业</div></div>
+  </section>
+
+  <section class="acc-item" id="eggy-rules">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法基础</span><span class="acc-desc">阵营配置 · 对局流程 · 任务与破坏</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">10 名蛋仔随机分成三大阵营，各自为战直到一方达成胜利条件。蛋仔派对与鹅鸭杀联动的推理玩法，俗称「蛋蛋杀」，2023 年 3 月 31 日上线。</p>
+      <h3>阵营配置与胜负条件</h3>
+      <div class="table-wrap"><table><thead><tr><th>阵营</th><th>人数</th><th>胜利条件</th></tr></thead><tbody>
+        <tr><td><span class="role-tag role-good">好蛋</span></td><td>6</td><td>攒满任务进度条，或投票放逐所有坏蛋</td></tr>
+        <tr><td><span class="role-tag role-bad">坏蛋</span></td><td>2</td><td>人数 ≥ 好蛋+中立；紧急任务限时未完成；或 30 分钟内进度未满</td></tr>
+        <tr><td><span class="role-tag role-neutral">中立</span></td><td>2</td><td>各自达成专属胜利条件，不帮好也不帮坏</td></tr>
+      </tbody></table></div>
+      <h3>对局流程</h3>
+      <div class="flow">
+        <div class="flow-step"><div class="k">01</div><h4>通常阶段</h4><p>走动、做任务、破坏与刀人，局部语音交流。</p></div>
+        <div class="flow-step"><div class="k">02</div><h4>发起讨论</h4><p>发现尸体或拉铃，进入全员语音。</p></div>
+        <div class="flow-step"><div class="k">03</div><h4>发言投票</h4><p>轮流陈述线索，投票或弃票。</p></div>
+        <div class="flow-step"><div class="k">04</div><h4>放逐结算</h4><p>过半票出局，回到通常阶段。</p></div>
+      </div>
+      <h3>任务与破坏</h3>
+      <p>每名蛋仔开局随机获得任务，做任务都能推进进度条。坏蛋可通过小地图关灯、关门、吃包子、灭火、通讯破坏、钻管道干扰判断。线索设备前有蓝色光效，管道入口是红色光效。讨论四阶段为发言、投票、弃票、放逐，得票过半才出局。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="eggy-roles">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">身份图鉴</span><span class="acc-desc">三大阵营核心职业 · 附术语类型标签</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">职业池随版本扩充轮换，同一职业在一局内不重复。类型标签用社区术语标注，帮助讨论时快速判断身份。</p>
+      <h3><span class="role-tag role-good">好蛋阵营</span></h3>
+      <div class="table-wrap"><table><thead><tr><th>职业</th><th>类型</th><th>技能</th><th>要点</th></tr></thead><tbody>
+        <tr><td class="role-cell"><span class="nm">追踪蛋</span></td><td><span class="type-tag tg-blue">软身份</span></td><td>标记身边蛋仔，透墙看方向，小地图实时显示</td><td>CD 10 秒</td></tr>
+        <tr><td class="role-cell"><span class="nm">执法蛋</span></td><td><span class="type-tag tg-red">带刀好</span></td><td>击倒身边任意蛋仔</td><td>误杀好蛋则自己淘汰</td></tr>
+        <tr><td class="role-cell"><span class="nm">胆小蛋</span></td><td><span class="type-tag tg-blue">软身份</span></td><td>被攻击后约 1 秒，攻击者自动发起讨论</td><td>自带报警</td></tr>
+        <tr><td class="role-cell"><span class="nm">无敌蛋</span></td><td><span class="type-tag tg-green">硬身份</span></td><td>每局免疫一次攻击</td><td>讨论时才知道盾是否还在</td></tr>
+        <tr><td class="role-cell"><span class="nm">孤勇蛋</span></td><td><span class="type-tag tg-red">带刀好</span></td><td>每局一次击倒机会</td><td>打错不反噬</td></tr>
+        <tr><td class="role-cell"><span class="nm">厂长蛋</span></td><td><span class="type-tag tg-amber">带票</span></td><td>投票时 1 票算 2 票</td><td>后期关键票权</td></tr>
+        <tr><td class="role-cell"><span class="nm">检修蛋</span></td><td><span class="type-tag tg-blue">开灯牌</span></td><td>可钻管道、管道检修</td><td>信息位</td></tr>
+        <tr><td class="role-cell"><span class="nm">缉查蛋</span></td><td><span class="type-tag tg-blue">开视野</span></td><td>窃听扩大语音范围，感知说话者方位</td><td>升级后可见存活玩家</td></tr>
+      </tbody></table></div>
+      <h3><span class="role-tag role-bad">坏蛋阵营</span></h3>
+      <div class="table-wrap"><table><thead><tr><th>职业</th><th>类型</th><th>技能</th><th>要点</th></tr></thead><tbody>
+        <tr><td class="role-cell"><span class="nm">潜行蛋</span></td><td><span class="type-tag tg-red">快刀狼</span></td><td>隐身并提升移速，偷袭</td><td>先隐身再刀</td></tr>
+        <tr><td class="role-cell"><span class="nm">心机蛋</span></td><td><span class="type-tag tg-red">慢刀狼</span></td><td>击倒后尸体延迟显现</td><td>制造不在场证明</td></tr>
+        <tr><td class="role-cell"><span class="nm">暗算蛋</span></td><td><span class="type-tag tg-red">暗算</span></td><td>讨论猜职业，猜对淘汰对方</td><td>猜错自己淘汰</td></tr>
+        <tr><td class="role-cell"><span class="nm">炸蛋</span></td><td><span class="type-tag tg-red">炸弹狼</span></td><td>烟花计时爆炸，无法报告</td><td>期间可传递</td></tr>
+        <tr><td class="role-cell"><span class="nm">变形蛋</span></td><td><span class="type-tag tg-purple">换身份</span></td><td>标记后变身成对方一段时间</td><td>讨论时恢复</td></tr>
+        <tr><td class="role-cell"><span class="nm">墨汁蛋</span></td><td><span class="type-tag tg-purple">搅局</span></td><td>全场变黑蛋、隐藏号码牌</td><td>可看队友牌</td></tr>
+        <tr><td class="role-cell"><span class="nm">打手蛋</span></td><td><span class="type-tag tg-red">快刀狼</span></td><td>击倒悬赏目标下次 CD 8 秒</td><td>否则 35 秒</td></tr>
+        <tr><td class="role-cell"><span class="nm">法外狂蛋</span></td><td><span class="type-tag tg-red">悍跳</span></td><td>累计票数达标解锁狂野击倒</td><td>越被怀疑越强</td></tr>
+      </tbody></table></div>
+      <h3><span class="role-tag role-neutral">中立阵营</span></h3>
+      <div class="table-wrap"><table><thead><tr><th>职业</th><th>类型</th><th>技能</th><th>胜利条件</th></tr></thead><tbody>
+        <tr><td class="role-cell"><span class="nm">麻袋蛋</span></td><td><span class="type-tag tg-amber">强势中立</span></td><td>把身边蛋仔装进麻袋，CD 25 秒</td><td>场上只剩自己</td></tr>
+        <tr><td class="role-cell"><span class="nm">傻蛋</span></td><td><span class="type-tag tg-blue">软中立</span></td><td>无特殊能力</td><td>被投票淘汰</td></tr>
+        <tr><td class="role-cell"><span class="nm">质检蛋</span></td><td><span class="type-tag tg-blue">带标</span></td><td>给身边蛋仔贴不合格标签</td><td>讨论前贴满所有人</td></tr>
+        <tr><td class="role-cell"><span class="nm">名侦蛋</span></td><td><span class="type-tag tg-purple">猜身份</span></td><td>讨论时猜随机目标职业</td><td>猜对 3 个</td></tr>
+        <tr><td class="role-cell"><span class="nm">幕后黑蛋</span></td><td><span class="type-tag tg-amber">强势中立</span></td><td>可见阵亡者阵营，1 次击倒</td><td>剩 1 好 1 坏 1 自己</td></tr>
+        <tr><td class="role-cell"><span class="nm">预言蛋</span></td><td><span class="type-tag tg-blue">软中立</span></td><td>预言本轮被击倒人数</td><td>成功预言 3 次</td></tr>
+        <tr><td class="role-cell"><span class="nm">天平蛋</span></td><td><span class="type-tag tg-amber">控票</span></td><td>会议让目标票数减 1</td><td>3 次讨论无人放逐</td></tr>
+        <tr><td class="role-cell"><span class="nm">替身蛋</span></td><td><span class="type-tag tg-purple">换身份</span></td><td>击倒后获得对方阵营与技能</td><td>继承对方目标</td></tr>
+      </tbody></table></div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="eggy-slang">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">术语词典</span><span class="acc-desc">六类社区术语，听懂高手的发言</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">社区术语大致分为六类，掌握这些才能跟上高手的发言节奏。</p>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>身份与牌型</h4><div class="pills">
+          <span class="pill"><b>带刀好</b> <i>能刀人的好蛋</i></span><span class="pill"><b>硬/软身份</b></span><span class="pill"><b>铁好/铁狼</b></span><span class="pill"><b>深水狼</b></span><span class="pill"><b>冲锋狼</b></span><span class="pill"><b>倒钩</b></span><span class="pill"><b>狼坑位</b></span><span class="pill"><b>金水</b></span><span class="pill"><b>强势中立</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>发言与投票</h4><div class="pills">
+          <span class="pill"><b>过麦/抢麦</b></span><span class="pill"><b>自票</b></span><span class="pill"><b>带票</b></span><span class="pill"><b>跟票/弃票</b></span><span class="pill"><b>平票</b></span><span class="pill"><b>票型</b></span><span class="pill"><b>站边</b></span><span class="pill"><b>对跳</b></span><span class="pill"><b>带节奏</b></span><span class="pill"><b>场外</b></span><span class="pill"><b>复盘</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>刀人与技能</h4><div class="pills">
+          <span class="pill"><b>面刀</b></span><span class="pill"><b>首刀/双刀</b></span><span class="pill"><b>对刀/拼刀</b></span><span class="pill"><b>拍刀</b></span><span class="pill"><b>凭空倒</b></span><span class="pill"><b>秒刀秒拉</b></span><span class="pill"><b>刀 CD</b></span><span class="pill"><b>求佛</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>走位与地图</h4><div class="pills">
+          <span class="pill"><b>卡灯/守灯</b></span><span class="pill"><b>卡铃/守铃</b></span><span class="pill"><b>抱团/单走</b></span><span class="pill"><b>无敌点</b></span><span class="pill"><b>走位</b></span><span class="pill"><b>外置位</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>对局状态与战术</h4><div class="pills">
+          <span class="pill"><b>控场</b></span><span class="pill"><b>养猪</b></span><span class="pill"><b>搅局</b></span><span class="pill"><b>高端局/低端局</b></span><span class="pill"><b>明牌局</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>标记类</h4><div class="pills">
+          <span class="pill"><b>黄标/红标/紫标</b></span><span class="pill"><b>带标</b></span><span class="pill"><b>开灯牌</b></span><span class="pill"><b>发金水</b></span>
+        </div></div>
+      </div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="eggy-maps">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">地图档案</span><span class="acc-desc">六张主题地图 · 按上线时间排列</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2023-03-31</div><h4>盲盒工厂</h4><p>首发工业风，电力室攻防核心。</p></div>
+        <div class="tl-item"><div class="tl-date">2023-09-23</div><h4>荷风庭院</h4><p>中式国风，优化后行进更顺畅。</p></div>
+        <div class="tl-item"><div class="tl-date">2024-07-26</div><h4>假日乐园</h4><p>联动疯狂动物城，移动平台与广播。</p></div>
+        <div class="tl-item"><div class="tl-date">2024-08-15</div><h4>站前小镇</h4><p>联动名侦探柯南，悬疑年代感。</p></div>
+        <div class="tl-item"><div class="tl-date">2025-05-01</div><h4>海底世界</h4><p>联动海绵宝宝，水母农场与实验室。</p></div>
+        <div class="tl-item"><div class="tl-date">2026-12-10</div><h4>怪蛋疯人院</h4><p>联动惊魂寻宝队，机制最复杂。</p></div>
+      </div>
+      <h3>最新地图：怪蛋疯人院</h3>
+      <div class="card"><p>禁闭室让平票玩家关进去撬锁逃生；可移动、能远程语音的监控车跨回合保留位置；每局第二回合出现偷偷猫，交付宝物可抽取随机技能；病例主任会带来幻视症与空间失认症，需去手术室解除；蛛母入侵限时未阻止则好蛋失败。还有单向门、单向玻璃留言板等隐藏机制。</p></div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="eggy-foot">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">脚程推理</span><span class="acc-desc">高玩盘狼的核心维度</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <h3>什么是脚程</h3>
+      <div class="quote">脚程指蛋仔从 A 点走到 B 点所需的时间，是高玩盘狼的核心推理维度。如果某人声称的路线按正常移速根本走不到，说明他在说谎或身份有问题。</div>
+      <h3>影响脚程的因素</h3>
+      <p>潜行蛋隐身加速、科学怪蛋变异加速、加速道具、坏蛋与检修蛋的管道、假日乐园的移动平台、单人传送与全图传送都会缩短脚程；空间失认症会让行动变慢、迷路。</p>
+      <h3>用脚程盘狼</h3>
+      <div class="keypoints">
+        <div class="kp"><div class="idx">01</div><div><b>黑灯前后</b><span>亮灯时谁去了电力室？进去后秒黑灯且长时间不开，大概率是狼。</span></div></div>
+        <div class="kp"><div class="idx">02</div><div><b>走位</b><span>原地瞎转悠不去任务点的偏中立；不惧怕贴人、一直走的可能是带刀中立或狼。</span></div></div>
+        <div class="kp"><div class="idx">03</div><div><b>相遇</b><span>两蛋相遇，无技能的好蛋或中立会躲开；不躲且正对走来的可能是带刀中立或狼。</span></div></div>
+        <div class="kp"><div class="idx">04</div><div><b>任务进度</b><span>进度突然涨一大段是有特工；小段小段涨是普通好蛋；进度快却瞎转悠的是中立或狼。</span></div></div>
+        <div class="kp"><div class="idx">05</div><div><b>发言报点</b><span>讨论时报出出生点、路线、遇到谁、最后在哪，方便别人用脚程盘逻辑。</span></div></div>
+      </div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="eggy-source">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">06</span><span class="acc-text"><span class="acc-title">资料来源</span><span class="acc-desc">整理范围与版本说明</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content"><p class="src">整理自蛋仔派对官网公告、Fandom 玩家 Wiki、TapTap、233 乐园、好游快爆等公开攻略社区。版本持续更新，职业数值以游戏内实际表现为准，整理截至 2026 年 12 月。</p></div></div></div>
+  </section>
+</div>
+
+<!-- ============ 巅峰派对 ============ -->
+<div class="game" data-game="peak">
+  <nav class="subnav">
+    <a href="#peak-intro">速览</a><a href="#peak-rule">玩法规则</a><a href="#peak-rank">蛋位体系</a><a href="#peak-star">升星保星</a><a href="#peak-tip">冲分技巧</a><a href="#peak-term">赛事术语</a>
+  </nav>
+  <section class="stats" id="peak-intro">
+    <div class="stat"><div class="n">9</div><div class="l">蛋位段位</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">每局关卡串联</div></div>
+    <div class="stat"><div class="n">5周</div><div class="l">赛季周期</div></div>
+    <div class="stat"><div class="n">70%</div><div class="l">排名分占比</div></div>
+  </section>
+
+  <section class="acc-item" id="peak-rule">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法规则</span><span class="acc-desc">排位竞技 · 四关串联 · 累计积分</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">巅峰派对是蛋仔派对的排位竞技模式，也是官方电竞赛事的比赛模式。需解锁 B 级进阶派对券、蛋仔等级达到 3 级后参与。</p>
+      <h3>核心规则</h3>
+      <p>一局为完整的一轮四关串联，单人或团队按四关累计积分总和决出最终排名。有关卡竞速也有生存淘汰，玩家自制地图会不定期加入地图池。</p>
+      <div class="flow">
+        <div class="flow-step"><div class="k">01</div><h4>第一关</h4><p>初赛，以完赛为首要目标，走边缘避开混战。</p></div>
+        <div class="flow-step"><div class="k">02</div><h4>第二关</h4><p>复赛，保持中游排名，规划决赛路线。</p></div>
+        <div class="flow-step"><div class="k">03</div><h4>第三关</h4><p>进入决赛才有升星资格，少主动出击。</p></div>
+        <div class="flow-step"><div class="k">04</div><h4>巅峰对决</h4><p>最终关，排名分占大头，稳住位置拿好名次。</p></div>
+      </div>
+      <h3>模式选择</h3>
+      <p>分单人、双人、四人模式。单人模式六阶以下按星结算；双人/四人结合星与积分结算，团队配合和关卡表现共同影响段位。四排容错率高，队友可以拉你、挡攻击。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="peak-rank">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">蛋位体系</span><span class="acc-desc">9 个大蛋位 · 由低到高</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">段位系统称为「蛋位」，共 9 个，除最高级外每个大蛋位含 4~5 个小蛋位。</p>
+      <div class="table-wrap"><table><thead><tr><th>序号</th><th>蛋位</th><th>小段位</th><th>说明</th></tr></thead><tbody>
+        <tr><td>一阶</td><td>鹌鹑蛋</td><td>4</td><td>入门段位，通过前两关基本可升星</td></tr>
+        <tr><td>二阶</td><td>鸽子蛋</td><td>4</td><td>开始需进决赛才升星</td></tr>
+        <tr><td>三阶</td><td>鸡蛋</td><td>5</td><td>必须进入第三关才能升星</td></tr>
+        <tr><td>四阶</td><td>鹅蛋</td><td>5</td><td>第一关未通过会扣 1 星</td></tr>
+        <tr><td>五阶</td><td>鸵鸟蛋</td><td>5</td><td>高阶段位，失利掉星</td></tr>
+        <tr><td>六阶</td><td>恐龙蛋</td><td>5</td><td>前两关未通过都扣星</td></tr>
+        <tr><td>七阶</td><td>巅峰凤凰蛋</td><td>每 200 分一小段</td><td>改用表现点数结算，不掉星</td></tr>
+        <tr><td>八阶</td><td>超级凤凰蛋</td><td>单一蛋位</td><td>凤凰蛋分数达 2500 分晋级</td></tr>
+        <tr><td>九阶</td><td>无敌凤凰蛋</td><td>—</td><td>超级凤凰蛋且全国前 500 名</td></tr>
+      </tbody></table></div>
+      <div class="card"><p>巅峰凤凰蛋默认 1500 分，每 200 分为一个小段位（1500-1700 为 V，1700-1900 为 IV，以此类推）。达到 2500 分成为超级凤凰蛋，不再分小段位。</p></div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="peak-star">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">升星与保星</span><span class="acc-desc">进决赛升星 · 积分保星 · 表现点数</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <h3>升星规则</h3>
+      <p>从二阶鸽子蛋开始，想提升段位加星需通过第三关进入决赛。不同蛋位依据通关数结算升星数，闯过第三关加 1 星、通关四关直接加 2 星。高阶段位若关卡未通过会扣星。</p>
+      <h3>保星机制</h3>
+      <p>每场巅峰派对依据表现获积分，累计一定积分可保星；触发掉星时若积分超阈值，会自动消耗积分抵扣掉星。新升段有保护期，期间输了不会掉回上一段位。</p>
+      <h3>凤凰蛋结算</h3>
+      <div class="quote">进入巅峰凤凰蛋段位后，保星与掉星机制失效，改用「表现点数」结算段位，专注冲榜即可。积分构成中排名分约占 70%，淘汰分约 30%，第一名加分最多。</div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="peak-tip">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">冲分技巧</span><span class="acc-desc">生存优先 · 各阶段策略 · 道具使用</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">巅峰赛核心是生存，排名分占大头，苟进决赛圈比淘汰十个人加分更多。</p>
+      <div class="keypoints">
+        <div class="kp"><div class="idx">01</div><div><b>开局站位</b><span>不要挤在人群中间，走两侧更安全，远离混战观察机关，收集道具备用。</span></div></div>
+        <div class="kp"><div class="idx">02</div><div><b>滚动时机</b><span>滚动留着过断层、躲机关、最后冲刺时用，不要开局就滚完。</span></div></div>
+        <div class="kp"><div class="idx">03</div><div><b>及时复位</b><span>卡住或掉下去边缘时，及时复位比挣扎更省时间。</span></div></div>
+        <div class="kp"><div class="idx">04</div><div><b>道具搭配</b><span>喷气背包配合钩爪可快速跨障碍；炸弹、咸鱼留到决赛用。</span></div></div>
+        <div class="kp"><div class="idx">05</div><div><b>决赛策略</b><span>少主动出击，等别人互相消耗；把对手撞下去比硬拼高效，最后 10 秒稳住位置。</span></div></div>
+      </div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="peak-term">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">赛事与术语</span><span class="acc-desc">全国总决赛 · 冲分黑话</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <h3>全国总决赛积分</h3>
+      <p>一轮比赛为一次完整四关串联。夺冠（第1名）6 分、第2名 4 分、决战关第3及以后 3 分、进入第3关 2 分、进入第2关 1 分、未进第2关 0 分。赛段分突围赛→晋级赛→半决赛→总决赛。</p>
+      <h3>常用术语</h3>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>名次与对局</h4><div class="pills">
+          <span class="pill"><b>速八/速六</b> <i>第一轮就被淘汰</i></span><span class="pill"><b>苟进决赛</b></span><span class="pill"><b>冲线</b></span><span class="pill"><b>前四</b></span><span class="pill"><b>保星</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>操作与道具</h4><div class="pills">
+          <span class="pill"><b>龙焰之力</b></span><span class="pill"><b>决战技</b></span><span class="pill"><b>近道</b></span><span class="pill"><b>复位</b></span><span class="pill"><b>滚动</b></span><span class="pill"><b>前扑</b></span>
+        </div></div>
+      </div>
+    </div></div></div>
+  </section>
+</div>
+
+<!-- ============ 逃出惊魂夜 ============ -->
+<div class="game" data-game="hunt">
+  <nav class="subnav">
+    <a href="#hunt-intro">速览</a><a href="#hunt-rule">玩法规则</a><a href="#hunt-esc">逃生者</a><a href="#hunt-hunt">追捕者</a><a href="#hunt-map">地图机制</a><a href="#hunt-term">术语</a>
+  </nav>
+  <section class="stats" id="hunt-intro">
+    <div class="stat"><div class="n">1v4</div><div class="l">经典模式配置</div></div>
+    <div class="stat"><div class="n">2v8</div><div class="l">合作模式配置</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">经典蒸汽炉</div></div>
+    <div class="stat"><div class="n">15分</div><div class="l">游戏限时</div></div>
+  </section>
+
+  <section class="acc-item" id="hunt-rule">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法规则</span><span class="acc-desc">非对称追逃 · 逃生 vs 淘汰</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">俗称「第五蛋格」的非对称追逃玩法，以手办世界「绝命镇」为背景。分经典 1v4 和合作 2v8 两种模式，双方各选角色，各有所长。</p>
+      <h3>胜利条件</h3>
+      <div class="table-wrap"><table><thead><tr><th>阵营</th><th>经典 1v4</th><th>合作 2v8</th></tr></thead><tbody>
+        <tr><td>逃生者</td><td>激活 7 座中 5 座蒸汽炉开门，撤离 ≥3 人获胜</td><td>激活 11 座中 7 座开门，撤离 ≥5 人获胜</td></tr>
+        <tr><td>追捕者</td><td>淘汰 ≥3 名逃生者或时间耗尽</td><td>淘汰 ≥5 名逃生者或时间耗尽</td></tr>
+        <tr><td>平局</td><td>逃生 2 人、淘汰 2 人</td><td>逃生 4 人</td></tr>
+      </tbody></table></div>
+      <h3>关键机制</h3>
+      <p><b>蒸汽炉</b>：逃生者填充燃料点亮，填充时判断正确触发「完美的一铲」加速，失误则短暂昏迷并回退进度。<b>地窖</b>：激活 2 座蒸汽炉后刷新，只剩最后 1 名逃生者时开启，可单独逃生。<b>揪揪感应</b>：追捕者靠近时揪揪发光、画面红色预警。<b>爆米花大炮</b>：追捕者把击倒者放入即可淘汰，离开后可能被救援。逃生者被击中 2 次倒地（2v8 为 3 次），可自救或等救援。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hunt-esc">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">逃生者职业</span><span class="acc-desc">牵制 · 救援 · 修机 · 辅助定位</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">逃生者职业定位不同，分牵制、干扰、救援、填充燃料等，合理搭配便于实施不同策略。</p>
+      <div class="table-wrap"><table><thead><tr><th>职业</th><th>定位</th><th>技能特点</th></tr></thead><tbody>
+        <tr><td>驯兽师·美狄亚</td><td><span class="type-tag tg-green">牵制</span></td><td>翻滚后一段时间免疫伤害（2v8 成长）</td></tr>
+        <tr><td>舞女·莉莉丝</td><td><span class="type-tag tg-blue">牵制</span></td><td>闪躲技能，提升躲闪上限</td></tr>
+        <tr><td>士兵·托兰</td><td><span class="type-tag tg-green">抗伤</span></td><td>正面承伤，为队友争取时间</td></tr>
+        <tr><td>矿工·卢修斯</td><td><span class="type-tag tg-amber">修机</span></td><td>多人加速填充燃料</td></tr>
+        <tr><td>医生·桑吉斯</td><td><span class="type-tag tg-blue">救援</span></td><td>医疗包治疗队友、自愈</td></tr>
+        <tr><td>魔术师·克莱蕾</td><td><span class="type-tag tg-purple">干扰</span></td><td>幻术迷惑追捕者</td></tr>
+        <tr><td>贵族·多萝西娅</td><td><span class="type-tag tg-purple">辅助</span></td><td>小范围透视追捕者，召唤替身并隐身</td></tr>
+        <tr><td>歌女·小阿娇</td><td><span class="type-tag tg-blue">辅助</span></td><td>歌声增益队友</td></tr>
+      </tbody></table></div>
+      <p class="src">更多逃生者：猎人亨特、爆破师苏、报童米隆、科学家伊万德、水鬼伊文、黑拳瓦格纳、船长歌萝佩、灵媒曦、主教蓝慈、学生会长伊拉拉、炼金师赫拉、行刑官比努斯、车夫陈横等。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hunt-hunt">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">追捕者角色</span><span class="acc-desc">痕迹追踪 · 爆米花大炮淘汰</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">追捕者拥有强大技能，可看到逃生者奔跑痕迹并跟随脚印追踪，击倒后放入爆米花大炮淘汰。</p>
+      <div class="table-wrap"><table><thead><tr><th>角色</th><th>技能特点</th></tr></thead><tbody>
+        <tr><td>哑女·斯黛拉</td><td>向前伸出幽冥之爪，命中后把逃生者拉到面前并眩晕</td></tr>
+        <tr><td>疯象·莫比</td><td>在柜子中自由穿梭、伺机而动，制造恐吓</td></tr>
+        <tr><td>怨灵小丑·阿巴</td><td>小丑突进，与斯黛拉有语音彩蛋互动</td></tr>
+        <tr><td>魔警·艾琳</td><td>远程控制与追击</td></tr>
+        <tr><td>冥蛇·佩姬</td><td>蛇形游走与缠绕控制</td></tr>
+        <tr><td>画中女郎·贝琳达</td><td>画作相关机制，出现在惊魂寻宝队联动</td></tr>
+        <tr><td>转校生·桃乐丝</td><td>高速突进型追击</td></tr>
+        <tr><td>少盟主·沈昭</td><td>近战强力压制</td></tr>
+      </tbody></table></div>
+      <p class="src">更多追捕者：困兽雷蒙德、丧心护士海瑟、血衣教师礼温、影爪梵蒂娅等。2v8 模式下两名追捕者不能选择同一角色，最高可升至 5 级学习超级成长。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hunt-map">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">地图与机制</span><span class="acc-desc">四大场景 · 场景道具</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <h3>场景地图</h3>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>四大地图</h4><div class="pills">
+          <span class="pill"><b>惊魂马戏团</b></span><span class="pill"><b>惊魂火车站</b></span><span class="pill"><b>惊魂码头</b></span><span class="pill"><b>惊魂不夜楼</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>核心道具</h4><div class="pills">
+          <span class="pill"><b>蒸汽炉</b></span><span class="pill"><b>爆米花大炮</b></span><span class="pill"><b>柜子</b></span><span class="pill"><b>墙体拉板</b></span><span class="pill"><b>逃生门</b></span><span class="pill"><b>地窖</b></span>
+        </div></div>
+      </div>
+      <h3>周旋技巧</h3>
+      <p>巧用木板与翻越墙体可迅速拉开身位；柜子能隐藏但被发现会被直接扛走。逃生者持续消极行为时位置会暴露给追捕者，通过挖煤、治疗、救援、开门等积极行为可消除暴露。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hunt-term">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">玩法术语</span><span class="acc-desc">追逃圈黑话</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>模式与身份</h4><div class="pills">
+          <span class="pill"><b>第五蛋格</b> <i>玩法别称</i></span><span class="pill"><b>修机/挖煤</b> <i>填蒸汽炉</i></span><span class="pill"><b>炸机</b></span><span class="pill"><b>求佛</b></span><span class="pill"><b>欺佛</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>救援与对抗</h4><div class="pills">
+          <span class="pill"><b>秒救</b></span><span class="pill"><b>卡半救</b></span><span class="pill"><b>压满救</b></span><span class="pill"><b>扛刀</b></span><span class="pill"><b>放血</b></span><span class="pill"><b>擦刀</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>走位与地形</h4><div class="pills">
+          <span class="pill"><b>门皇</b></span><span class="pill"><b>柜皇</b></span><span class="pill"><b>板区</b></span><span class="pill"><b>压脚步</b></span><span class="pill"><b>遛鬼</b></span>
+        </div></div>
+      </div>
+    </div></div></div>
+  </section>
+</div>
+
+<!-- ============ 惊魂寻宝队 ============ -->
+<div class="game" data-game="treasure">
+  <nav class="subnav">
+    <a href="#tre-intro">速览</a><a href="#tre-rule">玩法规则</a><a href="#tre-role">角色</a><a href="#tre-map">地图宝物</a><a href="#tre-monster">怪物图鉴</a><a href="#tre-tip">技巧术语</a>
+  </nav>
+  <section class="stats" id="tre-intro">
+    <div class="stat"><div class="n">搜打撤</div><div class="l">核心玩法</div></div>
+    <div class="stat"><div class="n">24点</div><div class="l">撤离倒计时</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">可选角色</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">主题副本</div></div>
+  </section>
+
+  <section class="acc-item" id="tre-rule">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法规则</span><span class="acc-desc">搜 · 打 · 撤 · 组队摸金</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">2025 年 9 月 30 日上线的组队摸金玩法，惊魂夜 IP 新作。化身主播进入被诅咒的副本，在 24 点前收集宝物并成功撤离。</p>
+      <div class="flow">
+        <div class="flow-step"><div class="k">搜</div><h4>搜寻</h4><p>雷达扫描周边宝物并拾取，或开启宝箱，凑齐回收数额。</p></div>
+        <div class="flow-step"><div class="k">打</div><h4>打怪</h4><p>大量灵异怪物出没，衡量实力，用手电筒、技能或装备应对。</p></div>
+        <div class="flow-step"><div class="k">撤</div><h4>撤离</h4><p>撤离车「威猛麦克先生」往返接送，倒计时归零前登车。</p></div>
+      </div>
+      <h3>胜负规则</h3>
+      <p>可单人或多人数组队。组队时达成回收数额后，只要有 1 人成功撤离即全队胜利；未完成回收数额、死亡或时间到未撤离则失败。宝物价值越高越好，背包有负重限制，需要权衡取舍。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="tre-role">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">角色</span><span class="acc-desc">滚动 · 探路 · 收容</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="table-wrap"><table><thead><tr><th>角色</th><th>特长</th><th>主动技能</th><th>被动技能</th></tr></thead><tbody>
+        <tr><td>蛋小黄</td><td><span class="type-tag tg-red">滚动</span></td><td>滚动：提速且无视负重影响</td><td>扫描专家：扫描范围提升</td></tr>
+        <tr><td>泡芙</td><td><span class="type-tag tg-blue">探路</span></td><td>点亮前路：延伸光之路，小地图探明地形</td><td>夜视专家：黑暗环境视野半径提升</td></tr>
+        <tr><td>毛哆哆</td><td><span class="type-tag tg-green">收容</span></td><td>嗷呜大口：吞下物品或小怪物，不占背包</td><td>美食家：消耗品生效延长，概率不消耗</td></tr>
+      </tbody></table></div>
+      <p class="lead" style="margin-top:16px">推荐 3 人分工：一人探路标记高价值宝物，一人搬运，一人收集存储。价值达标后立即撤离，不恋战。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="tre-map">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">地图与宝物</span><span class="acc-desc">温斯洛古堡 · 好蛋来超市</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <h3>主题副本</h3>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>温斯洛古堡</h4><div class="pills">
+          <span class="pill"><b>首个副本</b></span><span class="pill"><b>被诅咒的古堡</b></span><span class="pill"><b>暗道</b></span><span class="pill"><b>画廊</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>好蛋来超市</h4><div class="pills">
+          <span class="pill"><b>年货采购</b></span><span class="pill"><b>美人鱼之约</b></span><span class="pill"><b>沉浸式展区</b></span>
+        </div></div>
+      </div>
+      <h3>搜寻要点</h3>
+      <p>宝物位置随机生成，价值不一。优先搜柜子、罐子、红地毯房间、金店、厕所等点位；用雷达键扫描周边宝物。画中女郎需在欣赏画作超 1 秒时留意，累计 3 次会唤醒，需抱画到画廊放入空白画框使其沉睡。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="tre-monster">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">怪物图鉴</span><span class="acc-desc">T0~T2 威胁分级</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="table-wrap"><table><thead><tr><th>怪物</th><th>威胁</th><th>应对方式</th></tr></thead><tbody>
+        <tr><td>双生怨灵</td><td><span class="type-tag tg-red">T0</span></td><td>盯着它但不要过度注视</td></tr>
+        <tr><td>偷偷猫</td><td><span class="type-tag tg-red">T0</span></td><td>会偷宝物，击倒即可夺回</td></tr>
+        <tr><td>小幽灵</td><td><span class="type-tag tg-amber">T1</span></td><td>手电筒照射，绕后抓住</td></tr>
+        <tr><td>饿虎</td><td><span class="type-tag tg-amber">T1</span></td><td>被缠住时狂点挣脱</td></tr>
+        <tr><td>国王猫</td><td><span class="type-tag tg-blue">T2</span></td><td>会索要宝物，惹怒则召骑士</td></tr>
+        <tr><td>断头骑士</td><td><span class="type-tag tg-blue">T2</span></td><td>挥大剑攻击，灵活走位躲避</td></tr>
+        <tr><td>人鱼新娘</td><td><span class="type-tag tg-amber">T1</span></td><td>听到歌声立刻远离</td></tr>
+        <tr><td>傀儡蛋/花裙模特</td><td><span class="type-tag tg-blue">T2</span></td><td>手电筒持续照射使其僵直</td></tr>
+        <tr><td>敲锣猴子</td><td><span class="type-tag tg-amber">T1</span></td><td>优先击杀，避免引来大量怪物</td></tr>
+      </tbody></table></div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="tre-tip">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">技巧与术语</span><span class="acc-desc">高效通关 · 摸金黑话</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>核心术语</h4><div class="pills">
+          <span class="pill"><b>搜打撤</b></span><span class="pill"><b>摸金</b></span><span class="pill"><b>回收数额</b></span><span class="pill"><b>负重</b></span><span class="pill"><b>撤离</b></span><span class="pill"><b>雷达扫描</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>道具技巧</h4><div class="pills">
+          <span class="pill"><b>肾上腺素</b> <i>无视负重大幅提速</i></span><span class="pill"><b>手电筒</b></span><span class="pill"><b>提前向撤离点移动</b></span>
+        </div></div>
+      </div>
+      <div class="card"><p>开局走地图左侧高价值宝物概率更高；价值接近目标时提前向撤离点移动，避免到点被怪物缠住错过撤离。</p></div>
+    </div></div></div>
+  </section>
+</div>
+
+<!-- ============ 超燃竞技场 ============ -->
+<div class="game" data-game="arena">
+  <nav class="subnav">
+    <a href="#arena-intro">速览</a><a href="#arena-rule">玩法规则</a><a href="#arena-hero">角色定位</a><a href="#arena-card">卡牌系统</a><a href="#arena-scene">场景机制</a><a href="#arena-term">术语</a>
+  </nav>
+  <section class="stats" id="arena-intro">
+    <div class="stat"><div class="n">2v2v2v2</div><div class="l">经典小队配置</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">战斗场景</div></div>
+    <div class="stat"><div class="n">8</div><div class="l">卡牌回合</div></div>
+    <div class="stat"><div class="n">7</div><div class="l">巅峰段位</div></div>
+  </section>
+
+  <section class="acc-item" id="arena-rule">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法规则</span><span class="acc-desc">MOBA 对战 · 回合制 · 燃力值</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">2024 年 2 月 2 日上线的 MOBA 类玩法，俗称「蛋蛋荣耀」。8 名玩家组成 4 支 2 人小队，后续更新加入 4v4v4v4 四人模式与 16 人混战。</p>
+      <h3>核心机制</h3>
+      <p>每队共享「燃力值」，每回合战斗结束战败队扣除燃力值，扣至 0 则淘汰，坚持到最后的队伍获胜。每局分多个回合，每回合含准备阶段和战斗阶段；战斗时随机传送到场景进行 2v2 对决，也可能轮空养精蓄锐。</p>
+      <h3>成长与金币</h3>
+      <p>战斗结束获得金币，击败敌方额外获得。超燃蛋仔可通过经验或金币购买经验升级，每次升级强化技能并提升属性。金币也可在准备阶段刷新卡牌。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="arena-hero">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">角色定位</span><span class="acc-desc">近战 · 远程 · 辅助 · 坦克</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">每位超燃蛋仔有被动、一技能、二技能、大招，还可带一个超燃技。初始 6 位，后续扩充到 18 位以上英雄。</p>
+      <div class="table-wrap"><table><thead><tr><th>角色</th><th>定位</th><th>技能特点</th></tr></thead><tbody>
+        <tr><td>蛋小黄</td><td><span class="type-tag tg-red">近战承伤</span></td><td>重剑与盾牌翻滚，神圣护盾、剑刃波、旋风斩、翻滚撞击</td></tr>
+        <tr><td>蛋小黑</td><td><span class="type-tag tg-purple">隐身刺客</span></td><td>咸鱼武器，隐形后强力偷袭</td></tr>
+        <tr><td>蛋小粉</td><td><span class="type-tag tg-green">远程射手</span></td><td>标记箭、爆炸箭、飓风，神射手输出</td></tr>
+        <tr><td>蛋小蓝</td><td><span class="type-tag tg-blue">法师消耗</span></td><td>平板远程 poke、引力炸弹、激光</td></tr>
+        <tr><td>蛋小绿</td><td><span class="type-tag tg-green">辅助治疗</span></td><td>附着队友保护、治疗弹、变形敌人</td></tr>
+        <tr><td>魔鬼蛋</td><td><span class="type-tag tg-amber">坦克战士</span></td><td>蓄力重拳、柔道摔、炮拳</td></tr>
+      </tbody></table></div>
+      <p class="src">后续角色：元气丸子、流浪小象哆哆、仔仔熊、失心熊、狸猫大力、仙人掌丘丘、极光女神典伊、DongDong羊、冷面千金竹月等。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="arena-card">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">卡牌系统</span><span class="acc-desc">属性卡 · 功能卡 · 4 品质</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">卡牌投放共 8 个回合，分属性卡（强化自身）与功能卡（改变策略）两种类型，每品质 4 档，每回合从 3 张中任选 1 张。</p>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>卡牌类型</h4><div class="pills">
+          <span class="pill"><b>属性卡</b></span><span class="pill"><b>功能卡</b></span><span class="pill"><b>4 种品质</b></span><span class="pill"><b>每回合 3 选 1</b></span><span class="pill"><b>金币刷新</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>构筑思路</h4><div class="pills">
+          <span class="pill"><b>攻速卡</b></span><span class="pill"><b>生命偷取卡</b></span><span class="pill"><b>减 CD</b></span><span class="pill"><b>阵容搭配</b></span>
+        </div></div>
+      </div>
+      <div class="card"><p>合理组配适合本场的卡牌能显著提升实力或改变玩法策略。例如近战英雄优先攻速与吸血，法师优先减 CD 与法强。</p></div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="arena-scene">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">场景与机制</span><span class="acc-desc">四大主题 · 草丛 · 补给站</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <h3>四大战斗场景</h3>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>场景主题</h4><div class="pills">
+          <span class="pill"><b>太空</b></span><span class="pill"><b>工厂</b></span><span class="pill"><b>运动</b></span><span class="pill"><b>音乐</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>场景要素</h4><div class="pills">
+          <span class="pill"><b>草丛</b> <i>埋伏突击</i></span><span class="pill"><b>补给站</b> <i>回血减 CD</i></span><span class="pill"><b>地形优势</b></span>
+        </div></div>
+      </div>
+      <h3>段位系统</h3>
+      <p>设 7 个巅峰段位，参赛获胜可提升。达到较高等级（如传奇超燃蛋 100 星以上）时，对局内会隐藏非队友玩家的名字。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="arena-term">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">玩法术语</span><span class="acc-desc">MOBA 通用黑话</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>对线与团战</h4><div class="pills">
+          <span class="pill"><b>空大</b></span><span class="pill"><b>切后排</b></span><span class="pill"><b>拉扯</b></span><span class="pill"><b>走 A</b></span><span class="pill"><b>抢符</b></span><span class="pill"><b>解控</b></span><span class="pill"><b>断大</b></span><span class="pill"><b>五杀</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>策略与意识</h4><div class="pills">
+          <span class="pill"><b>蹲技能/骗技能</b></span><span class="pill"><b>卖一波</b></span><span class="pill"><b>保后排</b></span><span class="pill"><b>守家</b></span><span class="pill"><b>连招</b></span><span class="pill"><b>超燃技</b></span><span class="pill"><b>跃迁</b></span>
+        </div></div>
+      </div>
+    </div></div></div>
+  </section>
+</div>
+
+
+<div class="game" data-game="hide">
+  <nav class="subnav">
+    <a href="#hide-intro">速览</a><a href="#hide-rule">玩法规则</a><a href="#hide-hider">躲藏者</a><a href="#hide-seeker">追捕者</a><a href="#hide-map">地图</a><a href="#hide-tip">技巧术语</a>
+  </nav>
+  <section class="stats" id="hide-intro">
+    <div class="stat"><div class="n">4v8</div><div class="l">经典阵营配置</div></div>
+    <div class="stat"><div class="n">24人</div><div class="l">新增模式</div></div>
+    <div class="stat"><div class="n">4分</div><div class="l">单局时长</div></div>
+    <div class="stat"><div class="n">3次</div><div class="l">躲藏者变身</div></div>
+  </section>
+
+  <section class="acc-item" id="hide-rule">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法规则</span><span class="acc-desc">非对称对抗 · 伪装与搜寻</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">人气娱乐模式，躲藏者变身成场景物品融入环境，追捕者用扫描和雪球找出并淘汰所有人。限时 4 分钟。</p>
+      <div class="flow">
+        <div class="flow-step"><div class="k">01</div><h4>准备阶段</h4><p>躲藏者选物体变身，追捕者被困在出发点。</p></div>
+        <div class="flow-step"><div class="k">02</div><h4>搜寻阶段</h4><p>追捕者扫描探测、扔雪球砸可疑物体。</p></div>
+        <div class="flow-step"><div class="k">03</div><h4>强制变身</h4><p>时间过半躲藏者强制再变一次，最致命时刻。</p></div>
+        <div class="flow-step"><div class="k">04</div><h4>狂暴时间</h4><p>最后 30 秒追捕者无限雪球、移速飞快。</p></div>
+      </div>
+      <h3>胜负条件</h3>
+      <p>追捕者在倒计时结束前找出并淘汰全部躲藏者获胜；时间耗尽仍有躲藏者存活，则躲藏者阵营获胜。12 人模式为 4 追捕 vs 8 躲藏，24 人模式为 8 追捕 vs 16 躲藏。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hide-hider">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">躲藏者机制</span><span class="acc-desc">变身伪装 · 隐身 · 诱饵</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="table-wrap"><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody>
+        <tr><td>变身物体</td><td>开局从 3 个可变身道具中任选，扛到合适位置后变身，不可移动但可旋转</td></tr>
+        <tr><td>移动伪装</td><td>2024 更新后变身伪装物可自由移动</td></tr>
+        <tr><td>一键伪装</td><td>随机变成环境物品</td></tr>
+        <tr><td>悬空伪装</td><td>可调整伪装物高度</td></tr>
+        <tr><td>隐身</td><td>短暂隐藏自身（轮廓略微可见），进入冷却</td></tr>
+        <tr><td>诱饵</td><td>每 10 秒恢复 1 个，最多 5 个，可储存</td></tr>
+        <tr><td>强制变身</td><td>随机时段追捕者闭眼，躲藏者被强制变身一次</td></tr>
+      </tbody></table></div>
+      <p class="src">2023 年 8 月取消强制变身阶段，可随时选择可变组件；2024 年 7 月新增移动/一键/悬空伪装并上线 24 人模式。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hide-seeker">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">追捕者机制</span><span class="acc-desc">扫描 · 雪球 · 卡牌</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="table-wrap"><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody>
+        <tr><td>扫描</td><td>身边生成约 6 秒扫描圈，无躲藏者绿色、有则橙色，CD 约 25 秒</td></tr>
+        <tr><td>雪球/躲避球</td><td>数量随时间刷新上限 5，命中躲藏者使其显形并淘汰</td></tr>
+        <tr><td>卡牌</td><td>脚下生成数秒消失的地板，用于越障登高</td></tr>
+        <tr><td>狂暴</td><td>最后 30 秒无限雪球、移速大幅提升、道具 CD 缩短</td></tr>
+      </tbody></table></div>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hide-map">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">地图</span><span class="acc-desc">经典 · 联动 · 惊魂</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>经典地图</h4><div class="pills">
+          <span class="pill"><b>潮流乐园</b></span><span class="pill"><b>蛋仔庄园</b></span><span class="pill"><b>泳池派对</b></span><span class="pill"><b>惊喜派对</b></span><span class="pill"><b>滑梯乐园</b></span><span class="pill"><b>惊奇古堡</b></span><span class="pill"><b>荒野别墅</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>联动与新增</h4><div class="pills">
+          <span class="pill"><b>羊村奇遇</b></span><span class="pill"><b>浪浪山谷</b></span><span class="pill"><b>夏日海滩</b></span><span class="pill"><b>海岛别墅</b></span><span class="pill"><b>古风园林</b></span><span class="pill"><b>惊魂马戏团</b></span>
+        </div></div>
+      </div>
+      <p class="src">2025 年 7 月惊魂马戏团改版上线，加入强制变身、绿雾来袭（追捕者变身惊魂夜角色）、揭秘时刻等机制。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="hide-tip">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">技巧与术语</span><span class="acc-desc">藏与找的博弈</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>躲藏技巧</h4><div class="pills">
+          <span class="pill"><b>合理伪装</b> <i>树丛配树丛</i></span><span class="pill"><b>卡视野</b> <i>物品堆最里面</i></span><span class="pill"><b>二变时机</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>追捕技巧</h4><div class="pills">
+          <span class="pill"><b>找违和</b> <i>放歪/单独的物体</i></span><span class="pill"><b>扫描房间角落</b></span><span class="pill"><b>狂暴总攻</b></span>
+        </div></div>
+      </div>
+    </div></div></div>
+  </section>
+</div>
+
+<div class="game" data-game="food">
+  <nav class="subnav">
+    <a href="#food-intro">速览</a><a href="#food-rule">玩法规则</a><a href="#food-recipe">配方制作</a><a href="#food-map">地图机制</a><a href="#food-levels">主题关卡</a><a href="#food-tip">技巧</a>
+  </nav>
+  <section class="stats" id="food-intro">
+    <div class="stat"><div class="n">2v2</div><div class="l">双人组队对战</div></div>
+    <div class="stat"><div class="n">3种</div><div class="l">月饼口味</div></div>
+    <div class="stat"><div class="n">3倍</div><div class="l">高级面粉积分</div></div>
+    <div class="stat"><div class="n">6台</div><div class="l">料理制作台</div></div>
+  </section>
+
+  <section class="acc-item" id="food-rule">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">01</span><span class="acc-text"><span class="acc-title">玩法规则</span><span class="acc-desc">订单积分 · 限时对抗</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p class="lead">2v2 合作娱乐模式，中秋主题。玩家与队友合作制作月饼、完成订单获取积分，规定时间内积分高的队伍获胜。</p>
+      <h3>核心流程</h3>
+      <div class="flow">
+        <div class="flow-step"><div class="k">01</div><h4>看订单</h4><p>赛场货车显示队伍订单需求，随机生成口味。</p></div>
+        <div class="flow-step"><div class="k">02</div><h4>取材料</h4><p>中央供货区拿面粉与对应馅料。</p></div>
+        <div class="flow-step"><div class="k">03</div><h4>做月饼</h4><p>材料投入料理台自动制作，烤糊无法送出。</p></div>
+        <div class="flow-step"><div class="k">04</div><h4>交订单</h4><p>搬运月饼到货车提交，符合订单才得分。</p></div>
+      </div>
+      <p>普通面粉月饼 1 积分，高级面粉制作的高级/supermoon 月饼可得 3 倍积分。不符合订单的月饼无法得分，双倍积分订单优先做。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="food-recipe">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-text"><span class="acc-title">配方与制作</span><span class="acc-desc">面粉 + 馅料</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="table-wrap"><table><thead><tr><th>月饼</th><th>馅料</th><th>积分</th></tr></thead><tbody>
+        <tr><td>豆沙月饼</td><td>面粉 + 红豆</td><td>1 分</td></tr>
+        <tr><td>蛋黄月饼</td><td>面粉 + 鸡蛋</td><td>1 分</td></tr>
+        <tr><td>五仁月饼</td><td>面粉 + 瓜子</td><td>1 分</td></tr>
+        <tr><td>高级月饼</td><td>高级面粉 + 馅料</td><td>3 倍积分</td></tr>
+      </tbody></table></div>
+      <p>每份月饼需 1 袋面粉 + 1 份对应馅料。材料齐全后料理台自动制作，完成后生成可搬运成品。食材刷新有间隔，前期囤货很重要。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="food-map">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-text"><span class="acc-title">地图机制</span><span class="acc-desc">材料区 · 料理台 · 按钮</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <p>地图分红绿两方阵营，各有 3 个固定料理台，每个台只产一种月饼。中央圆形高台是材料供应区，随机刷新基础材料与高级面粉。</p>
+      <div class="term-grid">
+        <div class="term-card"><h4><span class="dot"></span>阵营设施</h4><div class="pills">
+          <span class="pill"><b>料理台 ×3</b></span><span class="pill"><b>订单货车</b></span><span class="pill"><b>材料供货区</b></span>
+        </div></div>
+        <div class="term-card"><h4><span class="dot"></span>机关</h4><div class="pills">
+          <span class="pill"><b>地形按钮</b> <i>改变搬运路径</i></span><span class="pill"><b>炮台</b> <i>干扰对手</i></span><span class="pill"><b>传送带/加速</b></span>
+        </div></div>
+      </div>
+      <p class="src">可通过加速履带进入对方区域，搬运对方做好的月饼或材料为己用。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="food-levels">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-text"><span class="acc-title">主题关卡</span><span class="acc-desc">节日限定轮换</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="table-wrap"><table><thead><tr><th>关卡</th><th>主题</th><th>订单口味</th></tr></thead><tbody>
+        <tr><td>月饼工厂</td><td>中秋</td><td>豆沙 / 蛋黄 / 五仁月饼</td></tr>
+        <tr><td>蛋糕车间</td><td>烘焙</td><td>抹茶 / 奶油 / 巧克力蛋糕</td></tr>
+        <tr><td>炸鸡小店</td><td>快餐</td><td>炸鸡相关订单</td></tr>
+        <tr><td>元宵庭院</td><td>元宵</td><td>芝麻 / 肉 / 菠萝元宵</td></tr>
+      </tbody></table></div>
+      <p class="src">元宵庭院设于湖心亭，有直通桥，站上按钮可升起桥体方便通行。</p>
+    </div></div></div>
+  </section>
+
+  <section class="acc-item" id="food-tip">
+    <button class="acc-head" type="button" aria-expanded="false"><span class="acc-num">05</span><span class="acc-text"><span class="acc-title">技巧</span><span class="acc-desc">分工 · 抢资源 · 干扰</span></span><span class="acc-icon"></span></button>
+    <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+      <div class="keypoints">
+        <div class="kp"><div class="idx">01</div><div><b>分工配合</b><span>一人在材料台往下扔材料，另一人接应放入对应料理台，避免跑上跑下。</span></div></div>
+        <div class="kp"><div class="idx">02</div><div><b>优先订单</b><span>时刻关注货车订单，只做符合需求的月饼，双倍积分订单优先。</span></div></div>
+        <div class="kp"><div class="idx">03</div><div><b>抢高级面粉</b><span>紧盯材料区刷新，高级面粉做 3 倍积分，是逆转关键。</span></div></div>
+        <div class="kp"><div class="idx">04</div><div><b>及时出锅</b><span>烤糊的月饼送不出去，做好立刻搬运提交。</span></div></div>
+        <div class="kp"><div class="idx">05</div><div><b>攻防平衡</b><span>用按钮升炮台干扰对手，同时确保己方流程不被打断。</span></div></div>
+      </div>
+    </div></div></div>
+  </section>
+</div>
+
+<div class="game" data-game="calc">
+  <div class="calc-wrap">
+    <div class="calc-realcard">
+      <div class="calc-tabs" id="tabs"></div>
+      <div class="calc-mapstage" id="mapbox">
+        <svg id="mapSvg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="游戏地图原图"></svg>
+        <div class="calc-nomap" id="noMap" style="display:none">
+          <div class="calc-nomap-title" id="noMapTitle"></div>
+          <div class="calc-nomap-sub">该地图暂未收录官方小地图原图。点下方按钮上传你的游戏内小地图截图，即可原比例显示并测脚程（保存在本机浏览器）。</div>
+          <button class="calc-btn calc-primary" id="uploadBtnInline" type="button">上传本地地图截图</button>
+        </div>
+      </div>
+      <div class="calc-mapbar">
+        <span class="calc-srcnote" id="srcNote"></span>
+        <div class="calc-mapbar-btns">
+          <label class="calc-toggle"><input type="checkbox" id="gridToggle"> 坐标网格</label>
+          <button class="calc-btn calc-sm" id="uploadBtn" type="button">上传/替换底图</button>
+          <button class="calc-btn calc-sm" id="resetMapBtn" type="button">恢复默认原图</button>
+          <input type="file" id="mapFile" accept="image/*" style="display:none">
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-panels">
+      <div class="calc-panel">
+        <div class="calc-panel-hd"><h2 id="mapTitle">盲盒工厂</h2><span class="calc-sub" id="pickState">点击地图任意位置设起点</span></div>
+        <div class="calc-ctrl">
+          <p class="calc-ctrl-label">移速档位</p>
+          <div class="calc-speed-grid" id="speedGrid"></div>
+          <div class="calc-slider-row">
+            <p class="calc-ctrl-label">基准移速校准 <span class="calc-slider-val" id="speedVal">22</span> <span class="calc-lbl">（已按地图比例自动折算）</span></p>
+            <input type="range" id="speedRange" min="8" max="40" step="1" value="22" aria-label="基准移速校准">
+          </div>
+          <div class="calc-slider-row">
+            <p class="calc-ctrl-label">绕路系数（考虑墙体非直线）<span class="calc-slider-val" id="detourVal">1.15</span></p>
+            <input type="range" id="detourRange" min="100" max="200" step="5" value="115" aria-label="绕路系数">
+          </div>
+          <p class="calc-ctrl-label" style="margin-top:14px">自定义坐标（原图像素坐标，可手动输入）</p>
+          <div class="calc-coord-row">
+            <input type="number" id="ax" placeholder="A X" aria-label="起点X坐标">
+            <input type="number" id="ay" placeholder="A Y" aria-label="起点Y坐标">
+            <input type="number" id="bx" placeholder="B X" aria-label="终点X坐标">
+            <input type="number" id="by" placeholder="B Y" aria-label="终点Y坐标">
+          </div>
+          <div class="calc-row">
+            <button class="calc-btn calc-primary calc-pulse" id="calcBtn" type="button">计算脚程</button>
+            <button class="calc-btn" id="applyCoordBtn" type="button">按坐标定位</button>
+          </div>
+          <div class="calc-row">
+            <button class="calc-btn" id="swapBtn" type="button">交换 A/B</button>
+            <button class="calc-btn" id="resetBtn" type="button">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <div class="calc-panel-hd"><h2>脚程结果</h2><span class="calc-sub">实时换算</span></div>
+        <div class="calc-result-wrap" id="resultBox"></div>
+        <div class="calc-note">说明：底图为官方小地图原图，按原始像素等比缩放显示，不做任何拉伸变形。脚程 = 图上像素距离 ÷ 有效移速；直线脚程按两点直连估算，步行估算另乘绕路系数。实际秒数会受地形与网络影响，建议用基准移速校准到你实测的手感。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var META = {
+    eggy:{tag:"EGGY PARTY · 社交推理图鉴",main:"揪出捣蛋鬼",sub:"完全知识图鉴",summary:"从入门规则到高阶术语，三大阵营、数十种职业、六张地图，看懂这场发生在盲盒工厂里的心机博弈。"},
+    peak:{tag:"EGGY PARTY · 排位竞技图鉴",main:"巅峰派对",sub:"上分完全指南",summary:"四关串联累计积分，九阶蛋位一路冲上凤凰。看懂升星保星与排名分机制，生存优先稳步上分。"},
+    hunt:{tag:"EGGY PARTY · 非对称追逃图鉴",main:"逃出惊魂夜",sub:"追逃完全指南",summary:"俗称第五蛋格，1v4 与 2v8 双模式。逃生者点蒸汽炉开门，追捕者凭痕迹追踪送上爆米花大炮。"},
+    treasure:{tag:"EGGY PARTY · 组队摸金图鉴",main:"惊魂寻宝队",sub:"搜打撤完全指南",summary:"搜宝物、打怪物、赶在 24 点前登车撤离。三角色分工配合，在温斯洛古堡完成回收数额。"},
+    arena:{tag:"EGGY PARTY · MOBA 竞技图鉴",main:"超燃竞技场",sub:"对战完全指南",summary:"俗称蛋蛋荣耀，4 支小队卡牌构筑、回合制 2v2 对决。燃力值归零即淘汰，活到最后夺冠。"},
+    hide:{tag:"EGGY PARTY · 非对称对抗图鉴",main:"捉迷藏",sub:"躲猫猫完全指南",summary:"躲藏者变身场景物品融入环境，追捕者靠扫描与雪球找出所有人。限时 4 分钟，最后 30 秒狂暴总攻。"},
+    food:{tag:"EGGY PARTY · 合作竞技图鉴",main:"美食加工厂",sub:"订单积分完全指南",summary:"2v2 双人组队做月饼抢订单，面粉加馅料自动制作，高级面粉三倍积分，限时内积分高者获胜。"},
+    calc:{tag:"EGGY PARTY · 推理辅助工具",main:"脚程计算器",sub:"一秒测脚程",summary:"六张完整地图，房间选取与自由取点双模式。配合移速档位与管道网络，算两点脚程帮你盘狼。"}
+  };
+  var KEY='eggyguide_multi_state_v1';
+  var games=document.querySelectorAll('.game');
+  var tabs=document.querySelectorAll('.gs-tab');
+  var state={};
+  try{var raw=localStorage.getItem(KEY);if(raw){state=JSON.parse(raw);}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  function itemsOf(game){return game?game.querySelectorAll('.acc-item'):document.querySelectorAll('.acc-item');}
+  function setOpen(item,open){
+    if(open){item.classList.add('open');}else{item.classList.remove('open');}
+    var head=item.querySelector('.acc-head');
+    if(head){head.setAttribute('aria-expanded',open?'true':'false');}
+  }
+  function currentGame(){for(var i=0;i<games.length;i++){if(games[i].classList.contains('on'))return games[i];}return games[0];}
+
+  for(var i=0;i<games.length;i++){
+    (function(game){
+      var its=itemsOf(game);
+      for(var j=0;j<its.length;j++){
+        (function(item){
+          var saved=state[item.id];
+          if(saved){setOpen(item,true);}
+          var head=item.querySelector('.acc-head');
+          head.addEventListener('click',function(){
+            var will=!item.classList.contains('open');
+            setOpen(item,will);
+            state[item.id]=will;
+            if(!will){delete state[item.id];}
+            save();
+          });
+        })(its[j]);
+      }
+    })(games[i]);
+  }
+
+  function switchGame(name){
+    var meta=META[name];if(!meta)return;
+    for(var i=0;i<games.length;i++){games[i].classList.toggle('on',games[i].getAttribute('data-game')===name);}
+    for(var j=0;j<tabs.length;j++){tabs[j].classList.toggle('on',tabs[j].getAttribute('data-game')===name);}
+    document.getElementById('heroTag').textContent=meta.tag;
+    document.getElementById('heroMain').textContent=meta.main;
+    document.getElementById('heroSub').textContent=meta.sub;
+    document.getElementById('heroSummary').textContent=meta.summary;
+    try{state._game=name;save();}catch(e){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  for(var t=0;t<tabs.length;t++){
+    (function(tab){tab.addEventListener('click',function(){switchGame(tab.getAttribute('data-game'));});})(tabs[t]);
+  }
+
+  document.getElementById('expandAll').addEventListener('click',function(){
+    var its=itemsOf(currentGame());
+    for(var i=0;i<its.length;i++){setOpen(its[i],true);state[its[i].id]=true;}
+    save();
+  });
+  document.getElementById('collapseAll').addEventListener('click',function(){
+    var its=itemsOf(currentGame());
+    for(var i=0;i<its.length;i++){setOpen(its[i],false);delete state[its[i].id];}
+    save();
+  });
+
+  var links=document.querySelectorAll('.subnav a');
+  for(var k=0;k<links.length;k++){
+    (function(link){
+      link.addEventListener('click',function(e){
+        var id=link.getAttribute('href').replace('#','');
+        var target=document.getElementById(id);
+        if(!target)return;
+        e.preventDefault();
+        var item=target.classList.contains('acc-item')?target:null;
+        if(item){setOpen(item,true);state[item.id]=true;save();}
+        setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'start'});},60);
+      });
+    })(links[k]);
+  }
+
+  if(state._game){switchGame(state._game);}
+})();
+</script>
+<script>
+(function () {
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var LS_PREFIX = 'eggy_realmap_custom_v2_';
+  var MAPS = [
+    { name: '盲盒工厂', src: 'maps/factory.jpg', w: 2374, h: 1080, view: [640, 130, 1070, 810], note: '官方小地图原图（百科词条原图）· 电力室/美化间/仓库/大厅/安保室等 13 处' },
+    { name: '荷风庭院', src: 'maps/tingyuan.jpg', w: 4000, h: 1800, view: [1150, 20, 1560, 1720], note: '官方小地图原图 · 大堂/外院/书房/乐理室/菜圃/女厢房/男厢房等' },
+    { name: '假日乐园', src: 'maps/leyuan.jpg', w: 2400, h: 1080, view: [845, 35, 710, 1010], note: '官方小地图原图（疯狂动物城）· 警局/啮齿小镇/大厅/游戏室/超市等' },
+    { name: '站前小镇', src: 'maps/zhanqian.jpg', w: 2374, h: 1080, view: [660, 145, 1070, 815], note: '官方小地图原图（名侦探柯南）· 站前广场/探案大厅/办公室/民宅等' },
+    { name: '海底世界', src: 'maps/haidi.jpg', w: 2400, h: 1080, view: [700, 45, 970, 950], note: '官方小地图原图（海绵宝宝）· 圆顶大厅/小镇广场/汉堡店/水母农场等' },
+    { name: '怪蛋疯人院', src: null, w: 0, h: 0, view: null, note: '暂未收录官方小地图原图，可上传本地截图使用' }
+  ];
+  var SPEEDS = [
+    { k: '普通行走', v: '1.0× 基准', m: 1 },
+    { k: '潜行隐身', v: '1.6× 加速', m: 1.6 },
+    { k: '加速道具', v: '1.4× 加速', m: 1.4 },
+    { k: '变异加速', v: '1.8× 加速', m: 1.8 },
+    { k: '空间失认', v: '0.6× 减速', m: 0.6 },
+    { k: '慢速潜入', v: '0.8× 移速', m: 0.8 }
+  ];
+  var state = { idx: 0, a: null, b: null, speed: 0, base: 22, detour: 1.15, grid: false };
+  var custom = {};
+  var svgEl, mapbox, noMapEl, resultBox;
+
+  function el(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); } }
+    return e;
+  }
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+  function clear(node) { while (node && node.firstChild) node.removeChild(node.firstChild); }
+
+  function loadCustomAll() {
+    for (var i = 0; i < MAPS.length; i++) {
+      try {
+        var raw = localStorage.getItem(LS_PREFIX + i);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && o.dataUrl && o.w && o.h) custom[i] = o;
+        }
+      } catch (e) {}
+    }
+  }
+
+  function cur() {
+    var base = MAPS[state.idx];
+    var c = custom[state.idx];
+    if (c) {
+      return { name: base.name, src: c.dataUrl, w: c.w, h: c.h, view: [0, 0, c.w, c.h], note: '自定义上传底图 · 原比例等比显示，无拉伸', custom: true };
+    }
+    return base;
+  }
+  function viewArr() { var m = cur(); return m.view || [0, 0, 1000, 1000]; }
+
+  function ripple(btn) {
+    try {
+      var r = document.createElement('span');
+      r.className = 'calc-ripple';
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 1.4;
+      r.style.width = size + 'px';
+      r.style.height = size + 'px';
+      r.style.left = (rect.width / 2 - size / 2) + 'px';
+      r.style.top = (rect.height / 2 - size / 2) + 'px';
+      btn.appendChild(r);
+      setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 600);
+    } catch (e) {}
+  }
+
+  function buildTabs() {
+    var box = document.getElementById('tabs');
+    clear(box);
+    MAPS.forEach(function (m, i) {
+      var b = mk('button', 'calc-tab' + (i === state.idx ? ' calc-on' : ''), m.name);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        ripple(b);
+        state.idx = i;
+        state.a = null; state.b = null;
+        syncInputs();
+        buildTabs();
+        renderMap();
+        showEmpty();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function buildSpeeds() {
+    var box = document.getElementById('speedGrid');
+    clear(box);
+    SPEEDS.forEach(function (s, i) {
+      var b = mk('button', 'calc-speed' + (i === state.speed ? ' calc-on' : ''));
+      b.type = 'button';
+      b.appendChild(mk('span', 'calc-k', s.k));
+      b.appendChild(mk('span', 'calc-v', s.v));
+      b.appendChild(mk('span', 'calc-dot'));
+      b.addEventListener('click', function () {
+        ripple(b);
+        state.speed = i;
+        buildSpeeds();
+        calc();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderMap() {
+    var m = cur();
+    svgEl = document.getElementById('mapSvg');
+    mapbox = document.getElementById('mapbox');
+    noMapEl = document.getElementById('noMap');
+    clear(svgEl);
+
+    document.getElementById('mapTitle').textContent = m.name;
+    document.getElementById('srcNote').textContent = m.note || '';
+    document.getElementById('resetMapBtn').style.display = m.custom ? '' : 'none';
+
+    if (!m.src) {
+      svgEl.style.display = 'none';
+      noMapEl.style.display = 'flex';
+      mapbox.style.aspectRatio = '16 / 9';
+      document.getElementById('pickState').textContent = '请上传地图底图';
+      return;
+    }
+
+    svgEl.style.display = '';
+    noMapEl.style.display = 'none';
+    var v = m.view;
+    svgEl.setAttribute('viewBox', v[0] + ' ' + v[1] + ' ' + v[2] + ' ' + v[3]);
+    svgEl.style.aspectRatio = (v[2] / v[3]).toFixed(5);
+
+    var img = el('image', { x: 0, y: 0, width: m.w, height: m.h, preserveAspectRatio: 'none' });
+    img.setAttribute('href', m.src);
+    svgEl.appendChild(img);
+
+    var gGrid = el('g', { id: 'calcGridLayer' });
+    var gRoute = el('g', { id: 'calcRouteLayer' });
+    var gMark = el('g', { id: 'calcMarkLayer' });
+    svgEl.appendChild(gGrid);
+    svgEl.appendChild(gRoute);
+    svgEl.appendChild(gMark);
+
+    drawGrid();
+    drawOverlay();
+
+    svgEl.onclick = function (ev) {
+      if (!cur().src) return;
+      var pt = svgEl.createSVGPoint();
+      pt.x = ev.clientX; pt.y = ev.clientY;
+      var ctm = svgEl.getScreenCTM();
+      if (!ctm) return;
+      var loc = pt.matrixTransform(ctm.inverse());
+      pickAt(Math.round(loc.x), Math.round(loc.y));
+    };
+    updatePickHint();
+  }
+
+  function drawGrid() {
+    var layer = document.getElementById('calcGridLayer');
+    if (!layer) return;
+    clear(layer);
+    if (!state.grid || !cur().src) return;
+    var v = viewArr();
+    var stepX = v[2] / 10, stepY = v[3] / 10;
+    for (var i = 0; i <= 10; i++) {
+      var x = v[0] + i * stepX;
+      layer.appendChild(el('line', { x1: x, y1: v[1], x2: x, y2: v[1] + v[3], stroke: '#ffd54a', 'stroke-width': Math.max(1, v[2] * 0.0012), opacity: '0.45' }));
+      var y = v[1] + i * stepY;
+      layer.appendChild(el('line', { x1: v[0], y1: y, x2: v[0] + v[2], y2: y, stroke: '#ffd54a', 'stroke-width': Math.max(1, v[2] * 0.0012), opacity: '0.45' }));
+    }
+    for (var j = 0; j <= 10; j++) {
+      var tx = v[0] + j * stepX + stepX * 0.15;
+      var ty = v[1] + stepY * 0.45;
+      var t1 = el('text', { x: tx, y: ty, fill: '#ffe082', 'font-size': Math.round(v[2] * 0.016), stroke: '#000', 'stroke-width': Math.max(1, v[2] * 0.002), 'paint-order': 'stroke' });
+      t1.textContent = Math.round(v[0] + j * stepX);
+      layer.appendChild(t1);
+    }
+  }
+
+  function drawOverlay() {
+    var gRoute = document.getElementById('calcRouteLayer');
+    var gMark = document.getElementById('calcMarkLayer');
+    if (!gRoute || !gMark || !cur().src) return;
+    clear(gRoute); clear(gMark);
+    var v = viewArr();
+    var unit = v[2] / 1000;
+
+    if (state.a && state.b) {
+      var d = Math.hypot(state.a.x - state.b.x, state.a.y - state.b.y);
+      var line = el('line', {
+        x1: state.a.x, y1: state.a.y, x2: state.b.x, y2: state.b.y,
+        stroke: '#2b8cff', 'stroke-width': unit * 9, 'stroke-linecap': 'round', opacity: '0.95'
+      });
+      var dl = Math.round(d);
+      line.style.strokeDasharray = dl + 'px';
+      line.style.strokeDashoffset = dl + 'px';
+      line.style.setProperty('--dashlen', dl + 'px');
+      line.classList.add('calc-dash-anim');
+      gRoute.appendChild(line);
+
+      var mx = (state.a.x + state.b.x) / 2, my = (state.a.y + state.b.y) / 2;
+      var label = Math.round(d) + ' px';
+      var fs = unit * 26;
+      var rect = el('rect', { x: mx - label.length * fs * 0.32, y: my - fs * 1.15, width: label.length * fs * 0.64, height: fs * 1.5, rx: fs * 0.4, fill: 'rgba(20,28,40,0.82)' });
+      gRoute.appendChild(rect);
+      var t = el('text', { x: mx, y: my - fs * 0.05, fill: '#ffffff', 'font-size': fs, 'text-anchor': 'middle', 'font-weight': '700' });
+      t.textContent = label;
+      gRoute.appendChild(t);
+    }
+
+    function marker(pt, text, color) {
+      var R = unit * 20;
+      var g = el('g', { class: 'calc-pop' });
+      g.appendChild(el('circle', { cx: pt.x, cy: pt.y, r: R * 1.15, fill: 'none', stroke: color, 'stroke-width': R * 0.2, class: 'calc-ping' }));
+      g.appendChild(el('circle', { cx: pt.x, cy: pt.y, r: R, fill: color, stroke: '#ffffff', 'stroke-width': R * 0.22 }));
+      var t = el('text', { x: pt.x, y: pt.y + R * 0.38, fill: '#ffffff', 'font-size': R * 1.2, 'font-weight': '700', 'text-anchor': 'middle' });
+      t.textContent = text;
+      g.appendChild(t);
+      gMark.appendChild(g);
+    }
+    if (state.a) marker(state.a, 'A', '#1e9e52');
+    if (state.b) marker(state.b, 'B', '#e0473b');
+  }
+
+  function updatePickHint() {
+    var h = document.getElementById('pickState');
+    if (!cur().src) { h.textContent = '请上传地图底图'; return; }
+    if (!state.a) h.textContent = '点击地图任意位置设起点 A';
+    else if (!state.b) h.textContent = 'A 已选，点击地图设终点 B';
+    else h.textContent = '两点已选，点地图可重新选点';
+  }
+
+  function syncInputs() {
+    document.getElementById('ax').value = state.a ? state.a.x : '';
+    document.getElementById('ay').value = state.a ? state.a.y : '';
+    document.getElementById('bx').value = state.b ? state.b.x : '';
+    document.getElementById('by').value = state.b ? state.b.y : '';
+  }
+
+  function pickAt(x, y) {
+    var v = viewArr();
+    if (x < v[0] || x > v[0] + v[2] || y < v[1] || y > v[1] + v[3]) return;
+    if (!state.a || (state.a && state.b)) {
+      state.a = { x: x, y: y }; state.b = null;
+    } else {
+      state.b = { x: x, y: y };
+    }
+    syncInputs();
+    updatePickHint();
+    drawOverlay();
+    calc();
+  }
+
+  function effBasePx() {
+    var v = viewArr();
+    return state.base * (v[2] / 1000);
+  }
+
+  function grade(t) {
+    if (t < 6) return { txt: '极近 · 转角即达，小心面刀', cls: 'calc-free' };
+    if (t < 12) return { txt: '较近 · 一趟能赶上', cls: 'calc-free' };
+    if (t < 20) return { txt: '中等 · 需核对时间线', cls: 'calc-warn' };
+    if (t < 30) return { txt: '较远 · 有充足作案窗口', cls: 'calc-pipe' };
+    return { txt: '很远 · 嫌疑明显降低', cls: 'calc-pipe' };
+  }
+
+  function countUp(node, target, dec) {
+    if (document.hidden) { node.textContent = target.toFixed(dec); return; }
+    var token = (node.__ck || 0) + 1;
+    node.__ck = token;
+    var start = performance.now(), dur = 550;
+    node.textContent = (target * 0.15).toFixed(dec);
+    function step(now) {
+      if (node.__ck !== token) return;
+      var p = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      node.textContent = (target * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function showEmpty() {
+    clear(resultBox);
+    var box = mk('div', 'calc-empty');
+    box.appendChild(mk('div', 'calc-big', '☝'));
+    box.appendChild(mk('div', '', cur().src ? '在地图上点两个位置，自动算脚程' : '请先上传该地图的截图'));
+    box.appendChild(mk('div', '', '也可在左侧输入自定义坐标'));
+    resultBox.appendChild(box);
+  }
+
+  function calc() {
+    clear(resultBox);
+    if (!cur().src) { showEmpty(); return; }
+    if (!state.a || !state.b) {
+      var empty = mk('div', 'calc-empty');
+      empty.appendChild(mk('div', 'calc-big', '☝'));
+      empty.appendChild(mk('div', '', state.a ? '已选起点，再点一下设终点' : '点击地图任意位置设起点'));
+      resultBox.appendChild(empty);
+      return;
+    }
+    var s = SPEEDS[state.speed];
+    var d = Math.hypot(state.a.x - state.b.x, state.a.y - state.b.y);
+    var eff = effBasePx() * s.m;
+    var tLine = d / eff;
+    var tWalk = tLine * state.detour;
+    var g = grade(tWalk);
+
+    var card = mk('div', 'calc-result');
+    card.appendChild(mk('div', 'calc-cap', '起点 (' + state.a.x + ', ' + state.a.y + ') → 终点 (' + state.b.x + ', ' + state.b.y + ')'));
+
+    var tWrap = mk('div', 'calc-time');
+    var num = mk('span', '', '0.0');
+    tWrap.appendChild(num);
+    tWrap.appendChild(mk('small', '', ' 秒'));
+    card.appendChild(tWrap);
+    card.appendChild(mk('div', 'calc-cap', '直线脚程（两点直连估算）'));
+
+    var walk = mk('div', 'calc-walktime');
+    walk.appendChild(mk('span', 'calc-cap', '按绕路系数 ' + state.detour.toFixed(2) + ' 估算步行：'));
+    var wnum = mk('b', '', tWalk.toFixed(1));
+    walk.appendChild(wnum);
+    walk.appendChild(mk('span', '', ' 秒'));
+    card.appendChild(walk);
+
+    var meta = mk('div', 'calc-meta');
+    meta.appendChild(mk('div', '', '图上距离：' + Math.round(d) + ' px'));
+    meta.appendChild(mk('div', '', '有效移速：' + Math.round(eff) + ' px/s'));
+    card.appendChild(meta);
+
+    card.appendChild(mk('span', 'calc-badge', s.k + ' · ' + s.v));
+    card.appendChild(mk('span', 'calc-badge ' + g.cls, g.txt));
+    resultBox.appendChild(card);
+
+    countUp(num, tLine, 1);
+    countUp(wnum, tWalk, 1);
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 1800;
+        var scale = Math.min(1, maxW / img.naturalWidth);
+        var w = Math.max(1, Math.round(img.naturalWidth * scale));
+        var h = Math.max(1, Math.round(img.naturalHeight * scale));
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        var dataUrl = c.toDataURL('image/jpeg', 0.86);
+        custom[state.idx] = { dataUrl: dataUrl, w: w, h: h };
+        try { localStorage.setItem(LS_PREFIX + state.idx, JSON.stringify(custom[state.idx])); } catch (e) {}
+        state.a = null; state.b = null;
+        syncInputs();
+        renderMap();
+        showEmpty();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function init() {
+    resultBox = document.getElementById('resultBox');
+    if (!resultBox) return;
+    loadCustomAll();
+    buildTabs();
+    buildSpeeds();
+    renderMap();
+    showEmpty();
+
+    document.getElementById('gridToggle').addEventListener('change', function () {
+      state.grid = this.checked;
+      drawGrid();
+    });
+    document.getElementById('speedRange').addEventListener('input', function () {
+      state.base = parseInt(this.value, 10) || 22;
+      document.getElementById('speedVal').textContent = this.value;
+      calc();
+    });
+    document.getElementById('detourRange').addEventListener('input', function () {
+      state.detour = (parseInt(this.value, 10) || 115) / 100;
+      document.getElementById('detourVal').textContent = state.detour.toFixed(2);
+      calc();
+    });
+
+    var openFile = function () { document.getElementById('mapFile').click(); };
+    document.getElementById('uploadBtn').addEventListener('click', function () { ripple(this); openFile(); });
+    document.getElementById('uploadBtnInline').addEventListener('click', function () { ripple(this); openFile(); });
+    document.getElementById('mapFile').addEventListener('change', function () {
+      handleFile(this.files && this.files[0]);
+      this.value = '';
+    });
+    document.getElementById('resetMapBtn').addEventListener('click', function () {
+      ripple(this);
+      delete custom[state.idx];
+      try { localStorage.removeItem(LS_PREFIX + state.idx); } catch (e) {}
+      state.a = null; state.b = null;
+      syncInputs();
+      renderMap();
+      showEmpty();
+    });
+
+    document.getElementById('calcBtn').addEventListener('click', function () {
+      ripple(this);
+      if (state.a && state.b) { drawOverlay(); calc(); }
+      else {
+        clear(resultBox);
+        resultBox.appendChild(mk('div', 'calc-empty', '请先选好 A、B 两点（点地图或输入坐标后点「按坐标定位」）'));
+      }
+    });
+    document.getElementById('applyCoordBtn').addEventListener('click', function () {
+      ripple(this);
+      var ax = parseFloat(document.getElementById('ax').value);
+      var ay = parseFloat(document.getElementById('ay').value);
+      var bx = parseFloat(document.getElementById('bx').value);
+      var by = parseFloat(document.getElementById('by').value);
+      if (isFinite(ax) && isFinite(ay)) state.a = { x: Math.round(ax), y: Math.round(ay) }; else state.a = null;
+      if (isFinite(bx) && isFinite(by)) state.b = { x: Math.round(bx), y: Math.round(by) }; else state.b = null;
+      updatePickHint();
+      drawOverlay();
+      calc();
+    });
+    document.getElementById('swapBtn').addEventListener('click', function () {
+      ripple(this);
+      var t = state.a; state.a = state.b; state.b = t;
+      syncInputs();
+      updatePickHint();
+      drawOverlay();
+      calc();
+    });
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      ripple(this);
+      state.a = null; state.b = null;
+      syncInputs();
+      updatePickHint();
+      drawOverlay();
+      showEmpty();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
